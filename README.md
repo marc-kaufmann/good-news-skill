@@ -79,7 +79,13 @@ Die OpenAI-Dokumentation nennt `~/.agents/skills` als Ort für persönliche Skil
 
 ### ChatGPT
 
-ChatGPT unterstützt Skills nur in bestimmten Tarifen (laut OpenAI-Hilfe Business, Enterprise, Healthcare und Edu, abhängig von den Workspace-Einstellungen). Den Upload beschreibt die Hilfe so:
+**Der einfachste Weg (getestet):** Schreibe in einen ChatGPT-Chat den Link zu diesem Repository und bitte darum, den Skill zu installieren, zum Beispiel:
+
+> Bitte installiere mir den Skill aus https://github.com/marc-kaufmann/good-news-skill
+
+Das hat im Test ausgereicht. Du musst nichts herunterladen oder hochladen.
+
+ChatGPT unterstützt Skills nur in bestimmten Tarifen (laut OpenAI-Hilfe Business, Enterprise, Healthcare und Edu, abhängig von den Workspace-Einstellungen). Klappt der einfache Weg bei dir nicht, kannst du den Skill von Hand hochladen. Die Hilfe beschreibt das so:
 
 1. Wähle in der Seitenleiste **Plugins**.
 2. Öffne im **Plugin Directory** den Tab **Skills**.
