@@ -44,40 +44,48 @@ Dieser Skill besteht aus diesen Dateien:
    cp -R good-news ~/.claude/skills/good-news
    ```
    Auf Windows ist das der Ordner `C:\Users\<Name>\.claude\skills\`.
-3. Starte Claude Code neu (neue Sitzung öffnen).
+3. Claude Code erkennt neue Skills meist sofort. Taucht er nicht auf, gib `/reload-skills` ein oder starte eine neue Sitzung.
 4. Teste es mit `/good-news` oder schreibe "Erzähl mir was Positives".
 
 Alternativ gilt der Skill nur für ein Projekt, wenn du ihn nach `<Projektordner>/.claude/skills/good-news` legst.
 
 ### Claude im Browser oder in der Desktop-App (claude.ai)
 
-1. Packe den Ordner `good-news` als ZIP-Datei. Der Ordner selbst muss in der ZIP-Datei liegen, nicht nur sein Inhalt.
-2. Öffne **Einstellungen → Fähigkeiten (Capabilities) → Skills** und lade die ZIP-Datei hoch. Die genaue Bezeichnung der Menüpunkte kann sich ändern, und manche Tarife brauchen dafür eine Freischaltung.
-3. Schreibe im Chat "Gute Nachricht des Tages".
+1. Der Ordner muss `good-news` heißen. Wenn du das Repo als ZIP von GitHub geladen hast, heißt der entpackte Ordner anders (`good-news-skill-main`). Benenne ihn um, sonst lehnt Claude den Upload ab.
+2. Packe den Ordner `good-news` als ZIP-Datei. Der Ordner selbst muss in der ZIP-Datei liegen, nicht nur sein Inhalt.
+3. Öffne **Customize → Skills**, klicke auf **+**, dann auf **+ Create skill** und wähle **Upload a skill**. Lade die ZIP-Datei hoch.
+4. Dafür muss die Code-Ausführung aktiv sein: **Settings → Capabilities → Code execution and file creation** (je nach Oberfläche heißt der Punkt **Create and edit files**).
+5. Schreibe im Chat "Gute Nachricht des Tages".
 
-Hinweis: In dieser Variante läuft der Skill in einer abgeschirmten Umgebung. Ob dort Internetzugriff und das Skript funktionieren, hängt von deinen Einstellungen ab. Am zuverlässigsten läuft er in Claude Code.
+Skills gibt es in allen Tarifen. Bei Team und Enterprise kann ein Admin das Hochladen sperren. Ob ein Skill in claude.ai Internetzugriff hat, hängt von deinen Einstellungen ab. Am zuverlässigsten läuft dieser Skill in Claude Code.
 
 ## Installation mit OpenAI
 
-Der Skill-Aufbau (Ordner mit `SKILL.md`) ist ein offenes Format. Von OpenAI unterstützt die Codex-Kommandozeile Skills, der normale ChatGPT-Chat nicht.
+Der Skill-Aufbau (Ordner mit `SKILL.md`) ist ein offenes Format, das auch OpenAI nutzt.
 
-### Codex CLI
+### Codex (Kommandozeile oder IDE-Erweiterung)
 
 1. Lade das Repository herunter wie oben.
 2. Kopiere den Ordner in den Skill-Ordner von Codex:
    ```bash
-   mkdir -p ~/.codex/skills
-   cp -R good-news ~/.codex/skills/good-news
+   mkdir -p ~/.agents/skills
+   cp -R good-news ~/.agents/skills/good-news
    ```
-3. Starte Codex neu und bitte ihn: "Nutze den Skill good-news und gib mir die beste gute Nachricht."
+   Für ein einzelnes Projekt legst du ihn stattdessen nach `<Projektordner>/.agents/skills/good-news`.
+3. Codex erkennt neue Skills automatisch. Taucht er nicht auf, starte Codex neu. Mit `/skills` siehst du die installierten Skills.
+4. Rufe ihn mit `$good-news` auf oder bitte Codex: "Gib mir die beste gute Nachricht."
 
-Den genauen Skill-Ordner prüfst du in der aktuellen Codex-Dokumentation, denn er hat sich schon geändert. Weicht er ab, kopiere den Ordner dorthin.
+Die OpenAI-Dokumentation nennt `~/.agents/skills` als Ort für persönliche Skills. Ältere Anleitungen verwenden `~/.codex/skills`. Ob dieser alte Pfad noch geht, ist nicht belegt.
 
-### ChatGPT (Web oder App)
+### ChatGPT
 
-Hier gibt es keine Skill-Ordner. Du kannst den Inhalt von `SKILL.md` als Anweisung in ein eigenes GPT oder in ein Projekt kopieren. Dann gilt:
-- Das Hilfsskript `fetch_feeds.py` läuft nicht. Der Assistent liest die Seiten stattdessen selbst über seine Websuche.
-- Die Datei `seen.json` wird nicht gespeichert, es kommen also eventuell Wiederholungen.
+ChatGPT unterstützt Skills nur in bestimmten Tarifen (laut OpenAI-Hilfe Business, Enterprise, Healthcare und Edu, abhängig von den Workspace-Einstellungen). Den Upload beschreibt die Hilfe so:
+
+1. Wähle in der Seitenleiste **Plugins**.
+2. Öffne im **Plugin Directory** den Tab **Skills**.
+3. Wähle **Add** und dann **Upload from your computer**.
+
+ChatGPT prüft hochgeladene Skills automatisch. Ein Skill kann den Status **Needs Review** oder **Blocked** bekommen und lässt sich dann erst nach Prüfung oder gar nicht nutzen. Welches Dateiformat der Upload erwartet und ob dort Skripte und Internetzugriff funktionieren, nennt die Hilfe nicht. Ohne Skriptausführung musst du auf `fetch_feeds.py` verzichten. Der Assistent liest die Seiten dann selbst über seine Websuche, und `seen.json` wird eventuell nicht gespeichert, sodass Meldungen sich wiederholen können.
 
 ## Einstellungen ändern
 
