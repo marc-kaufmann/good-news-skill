@@ -83,7 +83,7 @@ Die OpenAI-Dokumentation nennt `~/.agents/skills` als Ort für persönliche Skil
 
 > Bitte installiere mir den Skill aus https://github.com/marc-kaufmann/good-news-skill
 
-Das hat im Test ausgereicht. Du musst nichts herunterladen oder hochladen.
+Das hat im Test ausgereicht. Du musst nichts herunterladen oder hochladen. Im Test lieferte der Skill in ChatGPT eine gute Nachricht mit Link. Das Hilfsskript `fetch_feeds.py` lief dabei nicht, ChatGPT hat die Nachrichtenseiten selbst gelesen.
 
 ChatGPT unterstützt Skills nur in bestimmten Tarifen (laut OpenAI-Hilfe Business, Enterprise, Healthcare und Edu, abhängig von den Workspace-Einstellungen). Klappt der einfache Weg bei dir nicht, kannst du den Skill von Hand hochladen. Die Hilfe beschreibt das so:
 
@@ -91,7 +91,9 @@ ChatGPT unterstützt Skills nur in bestimmten Tarifen (laut OpenAI-Hilfe Busines
 2. Öffne im **Plugin Directory** den Tab **Skills**.
 3. Wähle **Add** und dann **Upload from your computer**.
 
-ChatGPT prüft hochgeladene Skills automatisch. Ein Skill kann den Status **Needs Review** oder **Blocked** bekommen und lässt sich dann erst nach Prüfung oder gar nicht nutzen. Welches Dateiformat der Upload erwartet und ob dort Skripte und Internetzugriff funktionieren, nennt die Hilfe nicht. Ohne Skriptausführung musst du auf `fetch_feeds.py` verzichten. Der Assistent liest die Seiten dann selbst über seine Websuche, und `seen.json` wird eventuell nicht gespeichert, sodass Meldungen sich wiederholen können.
+ChatGPT prüft hochgeladene Skills automatisch. Ein Skill kann den Status **Needs Review** oder **Blocked** bekommen und lässt sich dann erst nach Prüfung oder gar nicht nutzen. Welches Dateiformat der Upload erwartet, nennt die Hilfe nicht.
+
+Was du in ChatGPT beachten solltest: Das Skript `fetch_feeds.py` läuft dort nicht, die Nachrichtenseiten liest ChatGPT selbst. Das Ergebnis war im Test trotzdem brauchbar. Ob `seen.json` gespeichert wird, ist nicht belegt. Es kann also vorkommen, dass dieselbe Meldung mehrfach kommt.
 
 ## Einstellungen ändern
 
