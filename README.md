@@ -36,7 +36,7 @@ Dieser Skill besteht aus diesen Dateien:
 
 1. Lade dieses Repository herunter: auf GitHub auf **Code → Download ZIP** klicken und entpacken. Oder mit Git:
    ```bash
-   git clone <URL-dieses-Repos> good-news
+   git clone https://github.com/marc-kaufmann/good-news-skill.git good-news
    ```
 2. Kopiere den Ordner nach `~/.claude/skills/`, sodass der Pfad `~/.claude/skills/good-news/SKILL.md` existiert:
    ```bash
