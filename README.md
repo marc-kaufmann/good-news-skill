@@ -93,7 +93,7 @@ ChatGPT unterstützt Skills nur in bestimmten Tarifen (laut OpenAI-Hilfe Busines
 
 ChatGPT prüft hochgeladene Skills automatisch. Ein Skill kann den Status **Needs Review** oder **Blocked** bekommen und lässt sich dann erst nach Prüfung oder gar nicht nutzen. Welches Dateiformat der Upload erwartet, nennt die Hilfe nicht.
 
-Was du in ChatGPT beachten solltest: Das Skript `fetch_feeds.py` läuft dort nicht, die Nachrichtenseiten liest ChatGPT selbst. Das Ergebnis war im Test trotzdem brauchbar. Ob `seen.json` gespeichert wird, ist nicht belegt. Es kann also vorkommen, dass dieselbe Meldung mehrfach kommt.
+Was du in ChatGPT beachten solltest: Das Skript `fetch_feeds.py` läuft dort nicht, die Nachrichtenseiten liest ChatGPT selbst. Das Ergebnis war im Test trotzdem brauchbar. Die Datei `seen.json` speichert ChatGPT auch zwischen verschiedenen Chats, bereits gezeigte Meldungen kommen also nicht doppelt.
 
 ## Einstellungen ändern
 
