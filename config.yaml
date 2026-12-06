@@ -1,0 +1,75 @@
+# Konfiguration für den good-news Skill
+# Du kannst diese Datei von Hand editieren oder sagen: "ändere meine good-news Präferenzen".
+
+# --- Quellen -----------------------------------------------------------
+# feed: RSS/Atom-URL (zuerst versucht). Fehlt sie oder schlägt sie fehl -> WebFetch auf "home".
+sources:
+  - name: Good News Network
+    lang: en
+    feed: https://www.goodnewsnetwork.org/feed/
+    home: https://www.goodnewsnetwork.org/
+  - name: Good News Magazin
+    lang: de
+    feed: https://www.goodnews-magazin.de/feed/
+    home: https://www.goodnews-magazin.de/
+  - name: Positive News
+    lang: en
+    feed: null            # Feed liefert 403, deshalb Startseite lesen
+    home: https://www.positive.news/
+  - name: Reasons to be Cheerful
+    lang: en
+    feed: https://reasonstobecheerful.world/feed/
+    home: https://reasonstobecheerful.world/
+  - name: Our World in Data
+    lang: en
+    feed: https://ourworldindata.org/atom.xml
+    home: https://ourworldindata.org/
+  - name: The Optimist Daily
+    lang: en
+    feed: https://www.optimistdaily.com/feed/
+    home: https://www.optimistdaily.com/
+  - name: YES! Magazine
+    lang: en
+    feed: https://www.yesmagazine.org/feed
+    home: https://www.yesmagazine.org/
+  - name: Perspective Daily
+    lang: de
+    feed: null            # Feed liefert HTML, deshalb Startseite lesen
+    home: https://perspective-daily.de/
+
+# --- Zeitraum und Region ----------------------------------------------
+max_age_days: 7
+region: global            # global | dach
+top_per_source: 5
+
+# --- Themenfelder (Gewicht 0-3; 0 = ausgeschlossen) --------------------
+topics:
+  gesundheit_medizin: 3
+  umwelt_klima_artenschutz: 3
+  wissenschaft_forschung: 3
+  technik_energiewende: 2
+  gesellschaft_frieden_menschenrechte: 2
+  bildung_armutsbekaempfung: 2
+  wirtschaft_arbeit: 1
+  menschlichkeit_alltagshelden: 1
+  kultur_sport_promis: 0
+
+# --- Qualitätskriterien (Gewicht: hoch=3, mittel=2, niedrig=1) ---------
+criteria:
+  belegter_fortschritt: 3     # konkrete Zahlen, Studie, Gesetz
+  wirkungsbreite: 3           # viele Menschen oder Ökosysteme betroffen
+  dauerhaftigkeit: 2          # kein Strohfeuer
+  primaerquelle_verlinkt: 2   # Studie oder offizielle Quelle vorhanden
+  wohlfuehl_anekdote: 1       # Einzelfall ohne Substanz
+
+# --- Ausschlüsse -------------------------------------------------------
+exclude:
+  - Tiervideos
+  - Clickbait
+  - Spendenaufrufe und Werbung
+  - Meldungen, die zu gut klingen, um wahr zu sein, und keinen Beleg haben
+  - Paywall-Artikel
+
+# --- Ausgabe -----------------------------------------------------------
+output_language: de
+alternatives: 2

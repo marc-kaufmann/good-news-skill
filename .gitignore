@@ -1,0 +1,4 @@
+# Persönlicher Lesestand, wird beim ersten Lauf automatisch angelegt
+seen.json
+__pycache__/
+.DS_Store
